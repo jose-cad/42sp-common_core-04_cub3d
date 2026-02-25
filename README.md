@@ -1,7 +1,7 @@
 
 # cub3D
 
-*Este projeto foi criado como parte do currículo da 42 por jose-cad, kgagliar.*
+*Este projeto foi criado como parte do currículo da 42 por jose-cad.*
 ## Descrição
 
 **cub3D** é um projeto inspirado no clássico jogo Wolfenstein 3D, o primeiro FPS (First Person Shooter) da história. O objetivo é criar um motor gráfico de raycasting em 3D capaz de renderizar um labirinto a partir de uma perspectiva de primeira pessoa usando a biblioteca gráfica MiniLibX.
@@ -208,10 +208,9 @@ Implementa verificação de colisão em 8 direções ao redor do jogador, permit
 - Clarificação do algoritmo DDA
 - Compreensão de técnicas de texturização
 
-## Autores
+## Autor
 
 - jose-cad
-- kgagliar
 
 ## Licença
 
