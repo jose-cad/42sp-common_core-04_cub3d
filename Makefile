@@ -188,6 +188,7 @@ clean:
 	@echo "$(RED)Cleaning object files...$(RESET)"
 	@$(RM) $(OBJ_DIR) $(OBJ_BONUS_DIR)
 	@$(MAKE) -C $(LIBFT_DIR) clean --no-print-directory
+	@$(MAKE) -C $(MLX_DIR) clean --no-print-directory 2>/dev/null || true
 	@echo "$(GREEN)✓ Clean complete$(RESET)"
 
 # Limpar tudo
