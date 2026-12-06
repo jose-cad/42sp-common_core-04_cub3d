@@ -86,17 +86,17 @@ static int	parse_color(char *line, int *color)
 
 static int	check_identifier(char *line, int i, t_cub *cub)
 {
-	if (!ft_strncmp(line + i, "NO", 2))
+	if (!ft_strncmp(line + i, "NO ", 3))
 		return (parse_texture(line + i, &cub->map.no_texture));
-	if (!ft_strncmp(line + i, "SO", 2))
+	if (!ft_strncmp(line + i, "SO ", 3))
 		return (parse_texture(line + i, &cub->map.so_texture));
-	if (!ft_strncmp(line + i, "WE", 2))
+	if (!ft_strncmp(line + i, "WE ", 3))
 		return (parse_texture(line + i, &cub->map.we_texture));
-	if (!ft_strncmp(line + i, "EA", 2))
+	if (!ft_strncmp(line + i, "EA ", 3))
 		return (parse_texture(line + i, &cub->map.ea_texture));
-	if (!ft_strncmp(line + i, "F", 1))
+	if (!ft_strncmp(line + i, "F ", 2))
 		return (parse_color(line + i, &cub->map.floor_color));
-	if (!ft_strncmp(line + i, "C", 1))
+	if (!ft_strncmp(line + i, "C ", 2))
 		return (parse_color(line + i, &cub->map.ceil_color));
 	return (2);
 }

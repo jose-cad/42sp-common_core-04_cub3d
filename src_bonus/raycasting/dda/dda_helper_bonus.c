@@ -47,8 +47,8 @@ static void	calc_perp_dist_and_height(t_ray *ray)
 	if (ray->draw_start < 0)
 		ray->draw_start = 0;
 	ray->draw_end = ray->line_height / 2 + WIN_HEIGHT / 2;
-	if (ray->draw_end >= WIN_HEIGHT)
-		ray->draw_end = WIN_HEIGHT - 1;
+	if (ray->draw_end > WIN_HEIGHT)
+		ray->draw_end = WIN_HEIGHT;
 }
 
 static void	calc_wall_x(t_cub *cub, t_ray *ray)

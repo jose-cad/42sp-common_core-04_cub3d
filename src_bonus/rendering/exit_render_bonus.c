@@ -19,7 +19,7 @@ void	render_exit(t_cub *cub)
 	t_img			*tex;
 
 	calc_sprite_transform(cub, &sc, &cub->map.exit_pos);
-	if (sc.transform_y > 0)
+	if (sc.transform_y > SPRITE_MIN_DEPTH)
 	{
 		calc_sprite_screen(&sc, &sd);
 		sd.depth = sc.transform_y;

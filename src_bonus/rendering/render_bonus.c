@@ -12,9 +12,24 @@
 
 #include "cub3d_bonus.h"
 
+static double	frame_time(t_cub *cub)
+{
+	struct timeval	tv;
+	long			now;
+	double			dt;
+
+	gettimeofday(&tv, NULL);
+	now = tv.tv_sec * 1000000L + tv.tv_usec;
+	dt = (now - cub->last_frame) / 1000000.0;
+	cub->last_frame = now;
+	if (dt > MAX_FRAME_TIME)
+		dt = MAX_FRAME_TIME;
+	return (dt);
+}
+
 int	render_loop(t_cub *cub)
 {
-	process_keys(cub);
+	process_keys(cub, frame_time(cub));
 	update_door_animation(cub);
 	raycast(cub);
 	render_sprites(cub);

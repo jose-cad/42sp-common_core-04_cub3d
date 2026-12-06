@@ -77,9 +77,9 @@ void	select_texture(t_cub *cub, t_ray *ray)
 	}
 	ray->tex_x = (int)(ray->wall_x
 			* (double)cub->map.textures[ray->tex_num].width);
-	if (ray->side == 0 && ray->ray_dir_x > 0)
+	if (ray->side == 0 && ray->ray_dir_x < 0)
 		ray->tex_x = cub->map.textures[ray->tex_num].width - ray->tex_x - 1;
-	if (ray->side == 1 && ray->ray_dir_y < 0)
+	if (ray->side == 1 && ray->ray_dir_y > 0)
 		ray->tex_x = cub->map.textures[ray->tex_num].width - ray->tex_x - 1;
 }
 
@@ -94,8 +94,8 @@ void	calc_wall_height(t_cub *cub, t_ray *ray)
 	if (ray->draw_start < 0)
 		ray->draw_start = 0;
 	ray->draw_end = ray->line_height / 2 + WIN_HEIGHT / 2;
-	if (ray->draw_end >= WIN_HEIGHT)
-		ray->draw_end = WIN_HEIGHT - 1;
+	if (ray->draw_end > WIN_HEIGHT)
+		ray->draw_end = WIN_HEIGHT;
 	if (ray->side == 0)
 		ray->wall_x = cub->player.pos_y + ray->perp_wall_dist * ray->ray_dir_y;
 	else

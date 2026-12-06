@@ -31,18 +31,22 @@ void	calc_sprite_transform(t_cub *cub, t_sprite_calc *sc,
 
 void	calc_sprite_screen(t_sprite_calc *sc, t_sprite_draw *sd)
 {
-	sd->start_y = -sc->height / 2 + WIN_HEIGHT / 2;
+	sd->width = sc->width;
+	sd->height = sc->height;
+	sd->left = -sc->width / 2 + sc->screen_x;
+	sd->top = -sc->height / 2 + WIN_HEIGHT / 2;
+	sd->start_y = sd->top;
 	if (sd->start_y < 0)
 		sd->start_y = 0;
 	sd->end_y = sc->height / 2 + WIN_HEIGHT / 2;
-	if (sd->end_y >= WIN_HEIGHT)
-		sd->end_y = WIN_HEIGHT - 1;
-	sd->start_x = -sc->width / 2 + sc->screen_x;
+	if (sd->end_y > WIN_HEIGHT)
+		sd->end_y = WIN_HEIGHT;
+	sd->start_x = sd->left;
 	if (sd->start_x < 0)
 		sd->start_x = 0;
 	sd->end_x = sc->width / 2 + sc->screen_x;
-	if (sd->end_x >= WIN_WIDTH)
-		sd->end_x = WIN_WIDTH - 1;
+	if (sd->end_x > WIN_WIDTH)
+		sd->end_x = WIN_WIDTH;
 }
 
 int	update_animation_frame(void)

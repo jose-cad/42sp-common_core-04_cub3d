@@ -104,6 +104,8 @@ typedef struct s_cub
 	t_player	player;
 	t_screen	screen;
 	t_keys		keys;
+	long		last_frame;
+	int			loop_on;
 }	t_cub;
 
 typedef struct s_flood_params

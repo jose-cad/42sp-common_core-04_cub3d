@@ -14,8 +14,6 @@
 
 static int	mark_cell(t_flood_params *params, int x, int y);
 
-static int	check_space_leaks(t_flood_params *params, int x, int y);
-
 int	mark_adjacent_cells(t_flood_params *params, int x, int y)
 {
 	int	result;
@@ -41,19 +39,6 @@ int	mark_adjacent_cells(t_flood_params *params, int x, int y)
 	return (changed);
 }
 
-static int	check_space_leaks(t_flood_params *params, int x, int y)
-{
-	if (x < 0 || y < 0 || y >= params->height || x >= params->width)
-		return (1);
-	if (x >= (int)ft_strlen(params->grid[y])
-		|| params->grid[y][x] == '\0')
-		return (1);
-	if (x == 0 || y == 0 || x == params->width - 1
-		|| y == params->height - 1)
-		return (1);
-	return (0);
-}
-
 static int	mark_cell(t_flood_params *params, int x, int y)
 {
 	if (x < 0 || y < 0 || y >= params->height || x >= params->width)
@@ -62,11 +47,7 @@ static int	mark_cell(t_flood_params *params, int x, int y)
 		|| params->grid[y][x] == '\0')
 		return (-1);
 	if (params->grid[y][x] == ' ')
-	{
-		if (check_space_leaks(params, x, y))
-			return (-1);
-		return (0);
-	}
+		return (-1);
 	if (params->grid[y][x] == '1' || params->grid[y][x] == 'V')
 		return (0);
 	params->grid[y][x] = 'V';

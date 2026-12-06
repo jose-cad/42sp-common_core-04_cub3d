@@ -27,10 +27,11 @@ int	main(int argc, char **argv)
 	init_mlx(&cub);
 	init_textures(&cub);
 	init_player(&cub);
-	mlx_hook(cub.win, 17, 0, close_window, &cub);
-	mlx_hook(cub.win, 2, 1L << 0, key_press, &cub);
-	mlx_hook(cub.win, 3, 1L << 1, key_release, &cub);
-	mlx_loop_hook(cub.mlx, render_loop, &cub);
+	render_frame(&cub);
+	mlx_expose_hook(cub.win, render_frame, &cub);
+	mlx_hook(cub.win, ON_DESTROY, 0, close_window, &cub);
+	mlx_hook(cub.win, ON_KEYPRESS, 1L << 0, key_press, &cub);
+	mlx_hook(cub.win, ON_KEYRELEASE, 1L << 1, key_release, &cub);
 	mlx_loop(cub.mlx);
 	return (0);
 }

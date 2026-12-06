@@ -12,39 +12,28 @@
 
 #include "cub3d.h"
 
-void	calculate_new_position(t_cub *cub, double *new_x, double *new_y,
-	int direction)
+static int	is_wall(t_cub *cub, double x, double y)
 {
-	double	move_speed;
-
-	move_speed = MOVE_SPEED;
-	*new_x = cub->player.pos_x;
-	*new_y = cub->player.pos_y;
-	if (direction == 0)
-	{
-		*new_x += cub->player.dir_x * move_speed;
-		*new_y += cub->player.dir_y * move_speed;
-	}
-	else if (direction == 1)
-	{
-		*new_x -= cub->player.dir_x * move_speed;
-		*new_y -= cub->player.dir_y * move_speed;
-	}
-	else if (direction == 2)
-	{
-		*new_x -= cub->player.plane_x * move_speed;
-		*new_y -= cub->player.plane_y * move_speed;
-	}
-	else if (direction == 3)
-	{
-		*new_x += cub->player.plane_x * move_speed;
-		*new_y += cub->player.plane_y * move_speed;
-	}
+	return (cub->map.grid[(int)y][(int)x] == '1');
 }
 
-int	handle_movement_keys(int keycode, t_cub *cub)
+static int	hits_wall(t_cub *cub, double x, double y)
 {
-	(void)keycode;
-	(void)cub;
+	if (is_wall(cub, x + COLLISION_DIST, y + COLLISION_DIST))
+		return (1);
+	if (is_wall(cub, x - COLLISION_DIST, y + COLLISION_DIST))
+		return (1);
+	if (is_wall(cub, x + COLLISION_DIST, y - COLLISION_DIST))
+		return (1);
+	if (is_wall(cub, x - COLLISION_DIST, y - COLLISION_DIST))
+		return (1);
 	return (0);
+}
+
+void	move_player(t_cub *cub, double dx, double dy)
+{
+	if (!hits_wall(cub, cub->player.pos_x + dx, cub->player.pos_y))
+		cub->player.pos_x += dx;
+	if (!hits_wall(cub, cub->player.pos_x, cub->player.pos_y + dy))
+		cub->player.pos_y += dy;
 }

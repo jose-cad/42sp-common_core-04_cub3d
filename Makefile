@@ -17,7 +17,7 @@ RESET		= \033[0m
 NAME		= cub3D
 NAME_BONUS	= cub3D_bonus
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -g3
+CFLAGS		= -Wall -Wextra -Werror -O2 -std=gnu17
 RM			= rm -rf
 
 # ============================================================================ #
@@ -75,7 +75,6 @@ SRC_FILES	= cleanup/cleanup.c \
 			  raycasting/draw.c \
 			  raycasting/player.c \
 			  raycasting/raycast.c \
-			  rendering/pixel.c \
 			  rendering/render.c \
 			  rendering/textures.c
 
@@ -180,7 +179,7 @@ $(LIBFT):
 # Compilar minilibx
 $(MLX):
 	@echo "$(BLUE)Building minilibx...$(RESET)"
-	@$(MAKE) -C $(MLX_DIR) --no-print-directory 2>/dev/null || true
+	@$(MAKE) -C $(MLX_DIR) CC="$(CC) -std=gnu17" --no-print-directory 2>/dev/null || true
 	@echo "$(GREEN)✓ minilibx ready$(RESET)"
 
 # Limpar objetos

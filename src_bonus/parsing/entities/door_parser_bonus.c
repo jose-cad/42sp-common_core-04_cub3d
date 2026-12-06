@@ -72,7 +72,6 @@ static void	store_door_positions(t_map *map)
 				map->doors[idx].x = x;
 				map->doors[idx].y = y;
 				map->doors[idx].is_open = 0;
-				map->doors[idx].open_offset = 0.0f;
 				map->doors[idx].anim_frame = 0;
 				idx++;
 			}

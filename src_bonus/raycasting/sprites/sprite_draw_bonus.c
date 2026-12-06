@@ -26,7 +26,7 @@ void	render_sprites(t_cub *cub)
 	while (i < cub->map.num_sprites)
 	{
 		calc_sprite_transform(cub, &sc, &cub->map.sprites[i]);
-		if (sc.transform_y > 0)
+		if (sc.transform_y > SPRITE_MIN_DEPTH)
 		{
 			calc_sprite_screen(&sc, &sd);
 			sd.depth = sc.transform_y;
@@ -39,34 +39,21 @@ void	render_sprites(t_cub *cub)
 		render_exit(cub);
 }
 
-void	calc_tex_coords(t_sprite_draw *sd, t_img *tex)
-{
-	int	sprite_width;
-	int	sprite_height;
-
-	sprite_width = sd->end_x - sd->start_x;
-	sprite_height = sd->end_y - sd->start_y;
-	sd->tex_x = (sd->x - sd->start_x) * tex->width / sprite_width;
-	sd->tex_y = (sd->y - sd->start_y) * tex->height / sprite_height;
-}
-
 void	draw_sprite(t_cub *cub, t_sprite_draw *sd, t_img *tex)
 {
 	sd->x = sd->start_x;
 	while (sd->x < sd->end_x)
 	{
-		if (sd->x >= 0 && sd->x < WIN_WIDTH
-			&& sd->depth >= cub->z_buffer[sd->x])
+		if (sd->depth < cub->z_buffer[sd->x])
 		{
-			sd->x++;
-			continue ;
-		}
-		sd->y = sd->start_y;
-		while (sd->y < sd->end_y)
-		{
-			calc_tex_coords(sd, tex);
-			put_sprite_pixel(cub, tex, sd);
-			sd->y++;
+			sd->tex_x = (sd->x - sd->left) * tex->width / sd->width;
+			sd->y = sd->start_y;
+			while (sd->y < sd->end_y)
+			{
+				sd->tex_y = (sd->y - sd->top) * tex->height / sd->height;
+				put_sprite_pixel(cub, tex, sd);
+				sd->y++;
+			}
 		}
 		sd->x++;
 	}

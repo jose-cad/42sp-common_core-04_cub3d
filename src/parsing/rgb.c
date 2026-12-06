@@ -12,10 +12,10 @@
 
 #include "cub3d.h"
 
-static int	validate_split(char **split);
+static int	validate_split(char **split, char *line);
 static void	free_split_array(char **split);
 static int	get_rgb_values(char **split, int *r, int *g, int *b);
-static int	is_valid_rgb_value(char *str);
+static char	*rgb_value_error(char *str);
 
 int	parse_rgb(char *line)
 {
@@ -27,36 +27,35 @@ int	parse_rgb(char *line)
 	split = ft_split(line, ',');
 	if (!split)
 		return (ft_putstr_fd(ERR_MALLOC, 2), -1);
-	if (!validate_split(split))
+	if (!validate_split(split, line))
 		return (-1);
 	return (get_rgb_values(split, &r, &g, &b));
 }
 
-static int	is_valid_rgb_value(char *str)
+static char	*rgb_value_error(char *str)
 {
-	int		i;
-	size_t	num_start;
-	size_t	num_len;
+	int	i;
+	int	start;
+	int	len;
 
 	i = 0;
 	while (str[i] && ft_isspace(str[i]))
 		i++;
-	if (!str[i] || !ft_isdigit(str[i]))
-		return (0);
-	num_start = i;
-	num_len = 0;
-	while (str[i] && ft_isdigit(str[i]))
-	{
-		num_len++;
+	if (!ft_isdigit(str[i]))
+		return ("Error\nRGB must be numeric\n");
+	start = i;
+	while (ft_isdigit(str[i]))
 		i++;
-	}
+	len = i - start;
 	while (str[i] && ft_isspace(str[i]))
 		i++;
-	if (str[i] || num_len > 3)
-		return (0);
-	if (num_len == 3 && ft_strncmp(&str[num_start], "255", 3) > 0)
-		return (0);
-	return (1);
+	if (str[i])
+		return ("Error\nRGB must be numeric\n");
+	if (len > 3)
+		return ("Error\nRGB value must have at most 3 digits\n");
+	if (len == 3 && ft_strncmp(&str[start], "255", 3) > 0)
+		return ("Error\nColor range must be 0-255\n");
+	return (NULL);
 }
 
 static int	get_rgb_values(char **split, int *r, int *g, int *b)
@@ -80,23 +79,30 @@ static void	free_split_array(char **split)
 	free(split);
 }
 
-static int	validate_split(char **split)
+static int	validate_split(char **split, char *line)
 {
-	int	i;
+	int		i;
+	int		commas;
+	char	*err;
 
-	i = 0;
-	while (split[i])
-		i++;
-	if (i != 3)
+	commas = 0;
+	i = -1;
+	while (line[++i])
+	{
+		if (line[i] == ',')
+			commas++;
+	}
+	if (commas != 2 || !split[0] || !split[1] || !split[2] || split[3])
 	{
 		free_split_array(split);
 		return (ft_putstr_fd("Error\nInvalid color format\n", 2), 0);
 	}
-	if (!is_valid_rgb_value(split[0]) || !is_valid_rgb_value(split[1])
-		|| !is_valid_rgb_value(split[2]))
+	i = -1;
+	while (++i < 3)
 	{
-		free_split_array(split);
-		return (ft_putstr_fd("Error\nRGB must be numeric\n", 2), 0);
+		err = rgb_value_error(split[i]);
+		if (err)
+			return (free_split_array(split), ft_putstr_fd(err, 2), 0);
 	}
 	return (1);
 }

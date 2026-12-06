@@ -38,7 +38,8 @@ static int	check_point_collision(t_cub *cub, double x, double y)
 	map_x = (int)x;
 	map_y = (int)y;
 	if (map_x < 0 || map_x >= cub->map.width
-		|| map_y < 0 || map_y >= cub->map.height)
+		|| map_y < 0 || map_y >= cub->map.height
+		|| map_x >= (int)ft_strlen(cub->map.grid[map_y]))
 		return (1);
 	if (cub->map.grid[map_y][map_x] == '1'
 		|| cub->map.grid[map_y][map_x] == 'D')

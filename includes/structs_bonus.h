@@ -36,7 +36,6 @@ typedef struct s_screen
 typedef struct s_minimap
 {
 	int		enabled;
-	int		size;
 	int		scale;
 }	t_minimap;
 
@@ -45,7 +44,6 @@ typedef struct s_door
 	int		x;
 	int		y;
 	int		is_open;
-	float	open_offset;
 	int		anim_frame;
 }	t_door;
 
@@ -89,7 +87,6 @@ typedef struct s_player
 	double	dir_y;
 	double	plane_x;
 	double	plane_y;
-	int		last_mouse_x;
 }	t_player;
 
 typedef struct s_ray
@@ -126,8 +123,6 @@ typedef struct s_keys
 	int		d;
 	int		left;
 	int		right;
-	int		up;
-	int		down;
 }	t_keys;
 
 typedef struct s_cub
@@ -139,6 +134,7 @@ typedef struct s_cub
 	t_screen	screen;
 	t_keys		keys;
 	double		*z_buffer;
+	long		last_frame;
 }	t_cub;
 
 typedef struct s_flood_params
@@ -170,6 +166,10 @@ typedef struct s_sprite_draw
 	int		y;
 	int		tex_x;
 	int		tex_y;
+	int		left;
+	int		top;
+	int		width;
+	int		height;
 	double	depth;
 }	t_sprite_draw;
 

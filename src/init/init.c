@@ -18,16 +18,7 @@ void	init_cub(t_cub *cub)
 	cub->win = NULL;
 	cub->screen.img = NULL;
 	cub->screen.addr = NULL;
-	cub->map.no_texture = NULL;
-	cub->map.so_texture = NULL;
-	cub->map.we_texture = NULL;
-	cub->map.ea_texture = NULL;
-	cub->map.grid = NULL;
-	cub->map.width = 0;
-	cub->map.height = 0;
-	cub->map.floor_color = -1;
-	cub->map.ceil_color = -1;
-	cub->map.player_dir = 0;
+	init_map(&cub->map);
 	cub->map.textures[0].img = NULL;
 	cub->map.textures[1].img = NULL;
 	cub->map.textures[2].img = NULL;
@@ -38,6 +29,8 @@ void	init_cub(t_cub *cub)
 	cub->keys.d = 0;
 	cub->keys.left = 0;
 	cub->keys.right = 0;
+	cub->last_frame = 0;
+	cub->loop_on = 0;
 }
 
 void	init_map(t_map *map)

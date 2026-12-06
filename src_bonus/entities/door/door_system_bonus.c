@@ -45,7 +45,8 @@ void	toggle_door(t_cub *cub)
 
 	tx = (int)(cub->player.pos_x + cub->player.dir_x * 1.2);
 	ty = (int)(cub->player.pos_y + cub->player.dir_y * 1.2);
-	if (tx < 0 || tx >= cub->map.width || ty < 0 || ty >= cub->map.height)
+	if (tx < 0 || tx >= cub->map.width || ty < 0 || ty >= cub->map.height
+		|| tx >= (int)ft_strlen(cub->map.grid[ty]))
 		return ;
 	if (cub->map.grid[ty][tx] != 'D' && cub->map.grid[ty][tx] != 'O')
 		return ;

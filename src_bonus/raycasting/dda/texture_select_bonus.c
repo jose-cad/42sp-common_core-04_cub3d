@@ -31,10 +31,10 @@ void	select_texture(t_cub *cub, t_ray *ray)
 
 void	adjust_texture_x(t_cub *cub, t_ray *ray)
 {
-	if (ray->side == 0 && ray->ray_dir_x > 0)
+	if (ray->side == 0 && ray->ray_dir_x < 0)
 		ray->tex_x = cub->map.textures[ray->tex_num].width
 			- ray->tex_x - 1;
-	if (ray->side == 1 && ray->ray_dir_y < 0)
+	if (ray->side == 1 && ray->ray_dir_y > 0)
 		ray->tex_x = cub->map.textures[ray->tex_num].width
 			- ray->tex_x - 1;
 }
